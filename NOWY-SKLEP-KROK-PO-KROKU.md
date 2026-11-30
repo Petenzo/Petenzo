@@ -89,3 +89,10 @@ TTL zawsze zostaw puste (domyślnie 3600). Po każdym rekordzie klikasz **OK**.
 - Host (Opcjonalne): **puste** (obok jest dopisane .domena.pl)
 - TTL: puste
 - **OK**
+
+## Rekord 2 – CNAME (www)
+- Typ rekordu: **CNAME**
+- Nazwa kanoniczna: **shops.myshopify.com**
+- Host (wymagane): **www**
+- TTL: puste
+- **OK**
