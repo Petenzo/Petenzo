@@ -153,3 +153,4 @@ az.pl → Dodaj nowy rekord:
 - TTL: puste
 - **OK**
 Potem Google → Weryfikuj. Jeśli „Ownership verification failed” i widzi tylko v=spf1 – to normalne, rekord jeszcze się nie rozszedł. Kliknij Weryfikuj ponownie za 30–60 min (do kilku godzin).
+Wynik nostalio.pl: „Ownership verified” po kilku minutach czekania. Rekordu TXT google-site-verification NIGDY nie usuwaj.
