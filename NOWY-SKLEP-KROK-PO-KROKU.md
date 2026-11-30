@@ -130,3 +130,12 @@ TTL zawsze zostaw puste (domyślnie 3600). Po każdym rekordzie klikasz **OK**.
 | A | domena.pl. | 23.227.38.65 |
 
 Potem: Shopify → Domeny → Zweryfikuj → ustaw jako główną; ImprovMX → Check again; Google Search Console (rekord TXT google-site-verification, Host puste).
+
+## Rekord 6 – TXT shopify_verification (Shopify może o niego poprosić przy weryfikacji domeny)
+Shopify → Domeny → domena pokazuje tabelkę: TXT | shopify_verification | kod.
+- Typ rekordu: **TXT**
+- Treść: **kod z Shopify** (skopiuj w całości z kolumny Wartość)
+- Host: **shopify_verification**
+- TTL: puste
+- **OK**
+Potem w Shopify poczekaj / kliknij Zweryfikuj ponownie.
