@@ -96,3 +96,19 @@ TTL zawsze zostaw puste (domyślnie 3600). Po każdym rekordzie klikasz **OK**.
 - Host (wymagane): **www**
 - TTL: puste
 - **OK**
+
+## Rekord 3 – MX (poczta, pierwszy)
+- Typ rekordu: **MX**
+- Host serwera poczty: **mx1.improvmx.com.** (z kropką)
+- Priorytet: **10**
+- Host (Opcjonalne): puste
+- TTL: puste
+- **OK**
+
+## Rekord 4 – MX (poczta, drugi)
+- Typ rekordu: **MX**
+- Host serwera poczty: **mx2.improvmx.com.** (z kropką)
+- Priorytet: **20**
+- Host (Opcjonalne): puste
+- TTL: puste
+- **OK**
