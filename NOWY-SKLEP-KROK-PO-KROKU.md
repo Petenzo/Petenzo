@@ -92,7 +92,7 @@ TTL zawsze zostaw puste (domyślnie 3600). Po każdym rekordzie klikasz **OK**.
 
 ## Rekord 2 – CNAME (www)
 - Typ rekordu: **CNAME**
-- Nazwa kanoniczna: **shops.myshopify.com**
+- Nazwa kanoniczna: **shops.myshopify.com.** (z kropką na końcu)
 - Host (wymagane): **www**
 - TTL: puste
 - **OK**
