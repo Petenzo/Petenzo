@@ -75,3 +75,17 @@
 1. Zrób testowe zamówienie (paczkomat i kurier) – dostawa 0 zł, rabaty się liczą.
 2. Sprawdź maila z potwierdzeniem i czy kontakt@ dochodzi na Gmaila.
 3. Dopiero potem reklamy.
+
+---
+
+# az.pl – rekordy DNS pole po polu (sprawdzone na screenach, nostalio.pl)
+
+Gdzie: cp.az.pl → **Domeny** → kliknij domenę → **Zarządzaj strefą DNS** → **Dodaj rekord** → okno „Dodaj nowy rekord”.
+TTL zawsze zostaw puste (domyślnie 3600). Po każdym rekordzie klikasz **OK**.
+
+## Rekord 1 – A (sklep pod domeną)
+- Typ rekordu: **A**
+- Adres IPv4: **23.227.38.65**
+- Host (Opcjonalne): **puste** (obok jest dopisane .domena.pl)
+- TTL: puste
+- **OK**
