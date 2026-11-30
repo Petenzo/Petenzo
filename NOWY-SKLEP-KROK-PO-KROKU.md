@@ -143,3 +143,13 @@ Potem w Shopify poczekaj / kliknij Zweryfikuj ponownie.
 ## Wynik (nostalio.pl, 30.11.2026)
 Po 5 rekordach + TXT shopify_verification (Host: shopify_verification, Treść: aktualny kod z Shopify) domena przeszła: Połączona, aktywna globalnie, certyfikat TLS, typ: Domena podstawowa.
 Uwaga: świeża domena może potrzebować kilku godzin. Kod shopify_verification może się zmienić – wpisuj zawsze ten, który Shopify pokazuje w tej chwili.
+
+## Rekord Google Search Console (az.pl)
+Search Console → Dodaj usługę → lewe okienko „Domena” → domena.pl → skopiuj google-site-verification=...
+az.pl → Dodaj nowy rekord:
+- Typ rekordu: **TXT**
+- Wartość tekstowa: **google-site-verification=…** (cały kod z Google)
+- Host (Opcjonalne): puste
+- TTL: puste
+- **OK**
+Potem Google → Weryfikuj. Jeśli „Ownership verification failed” i widzi tylko v=spf1 – to normalne, rekord jeszcze się nie rozszedł. Kliknij Weryfikuj ponownie za 30–60 min (do kilku godzin).
