@@ -112,3 +112,21 @@ TTL zawsze zostaw puste (domyślnie 3600). Po każdym rekordzie klikasz **OK**.
 - Host (Opcjonalne): puste
 - TTL: puste
 - **OK**
+
+## Rekord 5 – TXT (żeby maile nie leciały do spamu)
+- Typ rekordu: **TXT**
+- Treść: **v=spf1 include:spf.improvmx.com ~all**
+- Host: puste
+- TTL: puste
+- **OK**
+
+## Tak ma wyglądać lista w az.pl po 5 rekordach (sprawdzone, nostalio.pl)
+| Typ | Host | Dane |
+|---|---|---|
+| TXT | domena.pl. | v=spf1 include:spf.improvmx.com ~all |
+| MX | domena.pl. | 20 mx2.improvmx.com. |
+| MX | domena.pl. | 10 mx1.improvmx.com. |
+| CNAME | www.domena.pl. | shops.myshopify.com. |
+| A | domena.pl. | 23.227.38.65 |
+
+Potem: Shopify → Domeny → Zweryfikuj → ustaw jako główną; ImprovMX → Check again; Google Search Console (rekord TXT google-site-verification, Host puste).
