@@ -139,3 +139,7 @@ Shopify → Domeny → domena pokazuje tabelkę: TXT | shopify_verification | ko
 - TTL: puste
 - **OK**
 Potem w Shopify poczekaj / kliknij Zweryfikuj ponownie.
+
+## Wynik (nostalio.pl, 30.11.2026)
+Po 5 rekordach + TXT shopify_verification (Host: shopify_verification, Treść: aktualny kod z Shopify) domena przeszła: Połączona, aktywna globalnie, certyfikat TLS, typ: Domena podstawowa.
+Uwaga: świeża domena może potrzebować kilku godzin. Kod shopify_verification może się zmienić – wpisuj zawsze ten, który Shopify pokazuje w tej chwili.
