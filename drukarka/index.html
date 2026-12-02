@@ -354,7 +354,26 @@ button{font-family:inherit;cursor:pointer}
 .kw-ship-opt.on{background:var(--kw-primary-dark);color:#fff;border-color:var(--kw-primary-dark)}
 .kw-ship-opt.on small{color:rgba(255,255,255,.75)}
 .kw-ship-opt.on .p{color:#9FE0B8}
-.kw-locker{margin:-2px 0 12px;padding:12px 14px;border:1px dashed var(--kw-border);border-radius:14px;background:var(--kw-surface)}.kw-locker label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}.kw-locker-row{display:flex;gap:8px}.kw-locker-row input{flex:1;min-width:0;border:2px solid var(--kw-border);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.05em}.kw-locker-row input:focus{outline:none;border-color:var(--kw-primary)}.kw-locker-map{white-space:nowrap;align-self:center;font-size:13px;font-weight:700;color:var(--kw-primary);text-decoration:none}.kw-locker-err{display:none;color:var(--kw-sale);font-size:12px;margin-top:6px}.kw-locker.err input{border-color:var(--kw-sale)}.kw-locker.err .kw-locker-err{display:block}
+.kw-locker{margin:-2px 0 12px;padding:12px 14px;border:1px dashed var(--kw-border);border-radius:14px;background:var(--kw-surface)}.kw-locker label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}.kw-locker-row{display:flex;gap:8px}.kw-locker-row input{flex:1;min-width:0;border:2px solid var(--kw-border);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.05em}.kw-locker-row input:focus{outline:none;border-color:var(--kw-primary)}.kw-locker-map{white-space:nowrap;align-self:center;font-size:13px;font-weight:700;color:var(--kw-primary);text-decoration:none}
+.kw-locker-btn{width:100%;border:2px dashed var(--kw-primary);background:var(--kw-primary-soft);color:var(--kw-primary-dark);border-radius:14px;padding:13px;font:inherit;font-weight:700;font-size:15px}
+.kw-locker-sel{display:flex;align-items:center;justify-content:space-between;gap:10px}.kw-locker-sel b{display:block;font-size:15px}.kw-locker-sel small{display:block;color:var(--kw-muted);font-size:12.5px}.kw-locker-sel button{border:0;background:none;color:var(--kw-primary);font:inherit;font-weight:700;font-size:13.5px;text-decoration:underline}
+.kw-locker.err .kw-locker-btn{border-color:var(--kw-sale)}
+.kw-pk{position:fixed;inset:0;z-index:140;display:none;background:rgba(15,10,25,.55)}.kw-pk.on{display:flex;align-items:stretch;justify-content:center}
+.kw-pk-box{background:#fff;width:100%;max-width:560px;display:flex;flex-direction:column;padding:16px;gap:12px;height:100%}
+@media(min-width:700px){.kw-pk.on{align-items:center;padding:24px}.kw-pk-box{height:auto;max-height:90vh;border-radius:22px}}
+.kw-pk-top{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.kw-pk-search{display:flex;gap:8px}.kw-pk-search input{flex:1;min-width:0;border:2px solid var(--kw-border);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px}.kw-pk-search input:focus{outline:none;border-color:var(--kw-primary)}
+.kw-pk-go{border:0;border-radius:14px;background:var(--kw-fg);color:#fff;font:inherit;font-weight:700;padding:0 18px}
+.kw-pk-tools{display:flex;justify-content:space-between;align-items:center}.kw-pk-near{border:2px solid var(--kw-border);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700}.kw-pk-tools a{color:var(--kw-primary);font-weight:700;font-size:13.5px;text-decoration:none}
+.kw-pk-list{flex:1;overflow:auto;display:grid;gap:10px;align-content:start;min-height:120px}
+.kw-pk-hint{color:var(--kw-muted);text-align:center;margin:24px 8px}
+.kw-pk-item{text-align:left;border:2px solid var(--kw-border);border-radius:16px;background:#fff;padding:13px 14px;font:inherit;cursor:pointer}
+.kw-pk-item.on{border-color:var(--kw-primary);background:var(--kw-primary-soft)}
+.kw-pk-item .h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.kw-pk-item .h b{font-size:16px}.kw-pk-item .tag{background:var(--kw-surface-2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}.kw-pk-item .d{font-weight:700;font-size:13.5px}.kw-pk-item .near{background:#E6F6EC;color:#1E7A45;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.kw-pk-item .a{display:block;color:var(--kw-fg);font-size:14px;margin-top:4px}.kw-pk-item .l{display:block;color:var(--kw-muted);font-size:12.5px}
+.kw-pk-foot{border:1px solid var(--kw-border);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--kw-muted)}
+.kw-pk-foot b{color:var(--kw-fg)}.kw-pk-foot .kw-btn{padding:12px 18px;font-size:14px}.kw-pk-foot .kw-btn:disabled{opacity:.45}
+.kw-locker-err{display:none;color:var(--kw-sale);font-size:12px;margin-top:6px}.kw-locker.err input{border-color:var(--kw-sale)}.kw-locker.err .kw-locker-err{display:block}
 
 /* sticky mobile */
 .kw-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--kw-border);padding:10px 16px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
@@ -708,13 +727,25 @@ html.kw-exp #kwDealSec{display:none!important}
     <div class="kw-modal-head"><h3>Wybierz dostawę</h3><button class="kw-close" onclick="kwShipModal(false)">✕</button></div>
     <button class="kw-ship-opt on" data-ship="paczkomat" onclick="kwPickShip(this)"><span>📦 Paczkomat</span><span class="p">GRATIS</span></button>
     <div id="kwLockerBox" class="kw-locker">
-      <label for="kwLocker">Kod paczkomatu</label>
-      <div class="kw-locker-row"><input id="kwLocker" placeholder="np. WAW198M" autocomplete="off" maxlength="12" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');kwLockerErr(false)"><a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener" class="kw-locker-map">📍 Znajdź na mapie</a></div>
-      <small id="kwLockerErr" class="kw-locker-err">Wpisz kod paczkomatu (np. WAW198M) – znajdziesz go na mapie InPost.</small>
+      <input type="hidden" id="kwLocker">
+      <div id="kwLockerSel" class="kw-locker-sel" hidden><div><b id="kwLockerName"></b><small id="kwLockerAddr"></small></div><button type="button" onclick="kwPk(true)">Zmień</button></div>
+      <button type="button" id="kwLockerBtn" class="kw-locker-btn" onclick="kwPk(true)">📍 Wybierz paczkomat</button>
+      <small id="kwLockerErr" class="kw-locker-err">Wybierz paczkomat, do którego mamy wysłać paczkę.</small>
     </div>
     <button class="kw-ship-opt" data-ship="kurier" onclick="kwPickShip(this)"><span>🚚 Kurier pod adres</span><span class="p">GRATIS</span></button>
     <button class="kw-btn full" style="margin-top:6px" onclick="kwGoCheckout()">Przejdź do płatności</button>
     <p class="kw-micro">Adres do faktury i dane kontaktowe podasz w kasie na następnym ekranie.</p>
+  </div>
+</div>
+
+<!-- PACZKOMAT PICKER -->
+<div class="kw-pk" id="kwPk">
+  <div class="kw-pk-box">
+    <div class="kw-pk-top"><b>Wybierz paczkomat</b><button class="kw-close" onclick="kwPk(false)" aria-label="Zamknij">✕</button></div>
+    <form class="kw-pk-search" onsubmit="kwPkSearch();return false"><input id="kwPkQ" placeholder="Kod pocztowy, miasto lub kod paczkomatu" autocomplete="off"><button class="kw-pk-go">Szukaj</button></form>
+    <div class="kw-pk-tools"><button type="button" class="kw-pk-near" onclick="kwPkNear()">⌖ Blisko mnie</button><a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener">Mapa InPost ↗</a></div>
+    <div class="kw-pk-list" id="kwPkList"><p class="kw-pk-hint">Wpisz kod pocztowy lub miasto albo kliknij <b>Blisko mnie</b>.</p></div>
+    <div class="kw-pk-foot"><div id="kwPkPicked">Wybierz punkt z listy, potem kontynuuj.</div><button class="kw-btn" id="kwPkOk" disabled onclick="kwPkConfirm()">Kontynuuj</button></div>
   </div>
 </div>
 
@@ -825,7 +856,28 @@ function toast(){var t=document.getElementById("kwToast");t.classList.add("on");
 window.kwCart=function(o){document.getElementById("kwDrawer").classList.toggle("on",o);document.getElementById("kwOverlay").classList.toggle("on",o);document.body.style.overflow=o?"hidden":""};
 window.kwShipModal=function(o){document.getElementById("kwShip").classList.toggle("on",o)};
 window.kwLockerErr=function(o){document.getElementById("kwLockerBox").classList.toggle("err",o)};
-window.kwShipData=function(){var on=document.querySelector(".kw-ship-opt.on"),t=on?on.dataset.ship:"paczkomat",c=(document.getElementById("kwLocker").value||"").trim();if(t==="paczkomat"&&c.length<4){kwLockerErr(true);document.getElementById("kwLocker").focus();return null}return {t:t,c:c}};
+window.kwShipData=function(){var on=document.querySelector(".kw-ship-opt.on"),t=on?on.dataset.ship:"paczkomat",c=(document.getElementById("kwLocker").value||"").trim();if(t==="paczkomat"&&c.length<4){kwLockerErr(true);kwPk(true);return null}return {t:t,c:c}};
+/* PACZKOMAT PICKER (publiczne API punktów InPost) */
+var PK_API="https://api-pl-points.easypack24.net/v1/points",pkSel=null,pkItems=[],pkAfter=false;
+window.kwPk=function(o){var el=document.getElementById("kwPk");el.classList.toggle("on",o);if(o){pkAfter=document.getElementById("kwShip").classList.contains("on");setTimeout(function(){var q=document.getElementById("kwPkQ");if(q&&!pkItems.length)q.focus()},50)}};
+function pkMsg(h){document.getElementById("kwPkList").innerHTML='<p class="kw-pk-hint">'+h+'</p>'}
+function pkFail(){pkMsg('Nie udało się wczytać listy punktów.<br><br>Wpisz kod paczkomatu ręcznie (np. WAW198M):<br><br><input id="kwPkManual" style="border:2px solid var(--kw-border);border-radius:12px;padding:11px;font:inherit;font-weight:700;width:180px;text-transform:uppercase"> <button type="button" class="kw-pk-go" style="padding:12px 16px" onclick="kwPkManualOk()">OK</button><br><br><a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener" style="color:var(--kw-primary);font-weight:700">Znajdź kod na mapie InPost ↗</a>')}
+window.kwPkManualOk=function(){var v=(document.getElementById("kwPkManual").value||"").toUpperCase().replace(/[^A-Z0-9-]/g,"");if(v.length<4)return;pkPick({name:v,address_details:{},location_description:""})};
+function pkFetch(q){pkMsg("Szukam punktów…");pkSel=null;document.getElementById("kwPkOk").disabled=true;document.getElementById("kwPkPicked").innerHTML="Wybierz punkt z listy, potem kontynuuj.";
+ fetch(PK_API+"?"+q+"&type=parcel_locker,pop&status=Operating&per_page=30").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){pkItems=(d&&d.items)||[];if(!pkItems.length){pkMsg("Nie znaleźliśmy punktów. Spróbuj innego kodu pocztowego lub miasta.");return}pkRender()}).catch(pkFail)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pkAddr(p){var a=p.address_details||{};var l1=[a.street,a.building_number].filter(Boolean).join(" ");var l2=[a.post_code,a.city].filter(Boolean).join(" ");return [l1,l2].filter(Boolean).join(", ")}
+function pkRender(){var L=document.getElementById("kwPkList");L.innerHTML="";pkItems.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="kw-pk-item";var t=(p.type||[]).indexOf("parcel_locker")>-1?"Paczkomat":"Punkt odbioru";var d=p.distance!=null?(p.distance<1000?Math.round(p.distance/10)*10+" m":(p.distance/1000).toFixed(1).replace(".",",")+" km"):"";
+ b.innerHTML='<span class="h"><b>'+esc(p.name)+'</b><span class="tag">'+t+'</span>'+(d?'<span class="d">'+d+'</span>':'')+(i===0&&d?'<span class="near">Najbliżej</span>':'')+'</span><span class="a">'+esc(pkAddr(p))+'</span>'+(p.location_description?'<span class="l">'+esc(p.location_description)+'</span>':'');
+ b.onclick=function(){[].forEach.call(L.children,function(x){x.classList.toggle("on",x===b)});pkPick(p,true)};L.appendChild(b)})}
+function pkPick(p,soft){pkSel=p;document.getElementById("kwPkOk").disabled=false;document.getElementById("kwPkPicked").innerHTML="Wybrany: <b>"+esc(p.name)+"</b>";if(!soft)kwPkConfirm()}
+window.kwPkSearch=function(){var q=(document.getElementById("kwPkQ").value||"").trim();if(!q)return;var pc=q.replace(/\s/g,"");
+ if(/^\d{2}-?\d{3}$/.test(pc)){pc=pc.replace(/^(\d{2})-?(\d{3})$/,"$1-$2");pkFetch("relative_post_code="+pc+"&max_distance=5000")}
+ else if(/^[A-Za-z]{3}\d{1,4}[A-Za-z]{0,3}$/.test(pc)||/^POP-/i.test(pc)){pkFetch("name="+encodeURIComponent(pc.toUpperCase()))}
+ else{pkFetch("city="+encodeURIComponent(q))}};
+window.kwPkNear=function(){if(!navigator.geolocation){pkMsg("Twoja przeglądarka nie udostępnia lokalizacji. Wpisz kod pocztowy.");return}pkMsg("Ustalam Twoją lokalizację…");
+ navigator.geolocation.getCurrentPosition(function(g){pkFetch("relative_point="+g.coords.latitude.toFixed(5)+","+g.coords.longitude.toFixed(5)+"&max_distance=3000")},function(){pkMsg("Nie mamy dostępu do lokalizacji. Wpisz kod pocztowy lub miasto.")},{timeout:10000})};
+window.kwPkConfirm=function(){if(!pkSel)return;document.getElementById("kwLocker").value=pkSel.name;document.getElementById("kwLockerName").textContent="📦 "+pkSel.name;document.getElementById("kwLockerAddr").textContent=pkAddr(pkSel)||"Paczkomat InPost";document.getElementById("kwLockerSel").hidden=false;document.getElementById("kwLockerBtn").hidden=true;kwLockerErr(false);kwPk(false);if(pkAfter)kwGoCheckout()};
 window.kwPickShip=function(b){document.querySelectorAll(".kw-ship-opt").forEach(function(x){x.classList.toggle("on",x===b)});document.getElementById("kwLockerBox").style.display=b.dataset.ship==="kurier"?"none":"";document.getElementById("kwShipLine").textContent=b.dataset.ship==="kurier"?"Kurier pod adres · GRATIS":"Paczkomat · GRATIS"};
 window.kwGoCheckout=function(){if(!kwShipData())return;window.location.href=CHECKOUT_URL};
 window.kwMenu=function(o){document.getElementById("kwMobile").classList.toggle("open",o);document.body.style.overflow=o?"hidden":""};
