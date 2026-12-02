@@ -13,15 +13,17 @@ head = html.split('<head>', 1)[1].split('</head>', 1)[0]
 style = head.split('<style>', 1)[1].split('</style>', 1)[0]
 links = '\n'.join(l for l in head.splitlines() if l.strip().startswith('<link'))
 body = html.split('<body>', 1)[1].split('</body>', 1)[0].replace('{{IMG}}', '{{ kw_img }}')
-old = 'window.kwGoCheckout=function(){window.location.href=CHECKOUT_URL};'
+old = 'window.kwGoCheckout=function(){if(!kwShipData())return;window.location.href=CHECKOUT_URL};'
 assert old in body, 'brak kwGoCheckout'
 body = body.replace(old, '''window.kwGoCheckout=function(){
   var q=cart.reduce(function(s,i){return s+i.qty},0);
   var V=window.KW_VARIANTS||{},m={};cart.forEach(function(i){var id=V[i.f]||window.KW_VARIANT;if(id)m[id]=(m[id]||0)+i.qty});
   var ps=Object.keys(m).map(function(k){return k+":"+m[k]});
   if(!ps.length){window.location.href="/cart";return}
+  var sd=kwShipData();if(!sd)return;
+  var q="?attributes[Dostawa]="+encodeURIComponent(sd.t==="kurier"?"Kurier InPost":"Paczkomat InPost")+(sd.t==="paczkomat"?"&attributes[Paczkomat]="+encodeURIComponent(sd.c)+"&note="+encodeURIComponent("Paczkomat: "+sd.c):"");
   try{localStorage.removeItem("kwCart2")}catch(e){}
-  window.location.href="/cart/"+ps.join(",")};''')
+  window.location.href="/cart/"+ps.join(",")+q};''')
 
 F = {}
 F['layout/theme.liquid'] = ('<!doctype html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n'

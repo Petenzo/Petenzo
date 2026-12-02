@@ -167,13 +167,15 @@ js = re.sub(r'var gallery=\[', 'var gallery=window.KW_GALLERY||[', js, count=1)
 js = re.sub(r'var R=\[', 'var R=window.KW_REV||[', js, count=1)
 js = re.sub(r'var F=\[', 'var F=window.KW_FAQ||[', js, count=1)
 js = js.replace('var IMG="{{IMG}}";', 'var IMG="{{ kw_img }}";')
-old = 'window.kwGoCheckout=function(){window.location.href=CHECKOUT_URL};'
+old = 'window.kwGoCheckout=function(){if(!kwShipData())return;window.location.href=CHECKOUT_URL};'
 assert old in js
 js = js.replace(old, '''window.kwGoCheckout=function(){
   var V=window.KW_VARIANTS||{},m={};cart.forEach(function(i){var id=V[i.f]||window.KW_VARIANT;if(id)m[id]=(m[id]||0)+i.qty});
   var ps=Object.keys(m).map(function(k){return k+":"+m[k]});
   if(!ps.length){window.location.href="/cart";return}
-  window.location.href="/cart/"+ps.join(",")};''')
+  var sd=kwShipData();if(!sd)return;
+  var q="?attributes[Dostawa]="+encodeURIComponent(sd.t==="kurier"?"Kurier InPost":"Paczkomat InPost")+(sd.t==="paczkomat"?"&attributes[Paczkomat]="+encodeURIComponent(sd.c)+"&note="+encodeURIComponent("Paczkomat: "+sd.c):"");
+  window.location.href="/cart/"+ps.join(",")+q};''')
 inner = js.strip()
 assert inner.startswith('(function(){') and inner.endswith('})();')
 inner = inner[len('(function(){'):-len('})();')]

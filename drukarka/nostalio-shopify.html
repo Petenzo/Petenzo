@@ -354,6 +354,7 @@ button{font-family:inherit;cursor:pointer}
 .kw-ship-opt.on{background:var(--kw-primary-dark);color:#fff;border-color:var(--kw-primary-dark)}
 .kw-ship-opt.on small{color:rgba(255,255,255,.75)}
 .kw-ship-opt.on .p{color:#9FE0B8}
+.kw-locker{margin:-2px 0 12px;padding:12px 14px;border:1px dashed var(--kw-border);border-radius:14px;background:var(--kw-surface)}.kw-locker label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}.kw-locker-row{display:flex;gap:8px}.kw-locker-row input{flex:1;min-width:0;border:2px solid var(--kw-border);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.05em}.kw-locker-row input:focus{outline:none;border-color:var(--kw-primary)}.kw-locker-map{white-space:nowrap;align-self:center;font-size:13px;font-weight:700;color:var(--kw-primary);text-decoration:none}.kw-locker-err{display:none;color:var(--kw-sale);font-size:12px;margin-top:6px}.kw-locker.err input{border-color:var(--kw-sale)}.kw-locker.err .kw-locker-err{display:block}
 
 /* sticky mobile */
 .kw-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--kw-border);padding:10px 16px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
@@ -706,9 +707,14 @@ html.kw-exp #kwDealSec{display:none!important}
   <div class="kw-modal-box">
     <div class="kw-modal-head"><h3>Wybierz dostawę</h3><button class="kw-close" onclick="kwShipModal(false)">✕</button></div>
     <button class="kw-ship-opt on" data-ship="paczkomat" onclick="kwPickShip(this)"><span>📦 Paczkomat</span><span class="p">GRATIS</span></button>
+    <div id="kwLockerBox" class="kw-locker">
+      <label for="kwLocker">Kod paczkomatu</label>
+      <div class="kw-locker-row"><input id="kwLocker" placeholder="np. WAW198M" autocomplete="off" maxlength="12" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');kwLockerErr(false)"><a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener" class="kw-locker-map">📍 Znajdź na mapie</a></div>
+      <small id="kwLockerErr" class="kw-locker-err">Wpisz kod paczkomatu (np. WAW198M) – znajdziesz go na mapie InPost.</small>
+    </div>
     <button class="kw-ship-opt" data-ship="kurier" onclick="kwPickShip(this)"><span>🚚 Kurier pod adres</span><span class="p">GRATIS</span></button>
     <button class="kw-btn full" style="margin-top:6px" onclick="kwGoCheckout()">Przejdź do płatności</button>
-    <p class="kw-micro">Adres i punkt odbioru wskażesz w kasie na następnym ekranie.</p>
+    <p class="kw-micro">Adres do faktury i dane kontaktowe podasz w kasie na następnym ekranie.</p>
   </div>
 </div>
 
@@ -817,8 +823,10 @@ drawCart();
 function toast(){var t=document.getElementById("kwToast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600)}
 window.kwCart=function(o){document.getElementById("kwDrawer").classList.toggle("on",o);document.getElementById("kwOverlay").classList.toggle("on",o);document.body.style.overflow=o?"hidden":""};
 window.kwShipModal=function(o){document.getElementById("kwShip").classList.toggle("on",o)};
-window.kwPickShip=function(b){document.querySelectorAll(".kw-ship-opt").forEach(function(x){x.classList.toggle("on",x===b)});document.getElementById("kwShipLine").textContent=b.dataset.ship==="kurier"?"Kurier pod adres · GRATIS":"Paczkomat · GRATIS"};
-window.kwGoCheckout=function(){window.location.href=CHECKOUT_URL};
+window.kwLockerErr=function(o){document.getElementById("kwLockerBox").classList.toggle("err",o)};
+window.kwShipData=function(){var on=document.querySelector(".kw-ship-opt.on"),t=on?on.dataset.ship:"paczkomat",c=(document.getElementById("kwLocker").value||"").trim();if(t==="paczkomat"&&c.length<4){kwLockerErr(true);document.getElementById("kwLocker").focus();return null}return {t:t,c:c}};
+window.kwPickShip=function(b){document.querySelectorAll(".kw-ship-opt").forEach(function(x){x.classList.toggle("on",x===b)});document.getElementById("kwLockerBox").style.display=b.dataset.ship==="kurier"?"none":"";document.getElementById("kwShipLine").textContent=b.dataset.ship==="kurier"?"Kurier pod adres · GRATIS":"Paczkomat · GRATIS"};
+window.kwGoCheckout=function(){if(!kwShipData())return;window.location.href=CHECKOUT_URL};
 window.kwMenu=function(o){document.getElementById("kwMobile").classList.toggle("open",o);document.body.style.overflow=o?"hidden":""};
 window.kwScrollBuy=function(){kwShow("home");document.getElementById("kwBundles").scrollIntoView({behavior:"smooth",block:"center"})};
 
