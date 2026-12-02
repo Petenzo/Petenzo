@@ -24,7 +24,7 @@ glob = after_html.replace(footer, '').replace('<!-- POLICY PAGES -->\n<main id="
 # podział main na sekcje po komentarzach <!-- NAZWA -->
 parts = re.split(r'<!-- ([^>]+?) -->', main_inner)
 chunks = [(parts[i].strip(), parts[i + 1]) for i in range(1, len(parts), 2)]
-NAMES = {'HERO': ('produkt', 'Produkt: galeria, cena, zestawy'), 'PROBLEM': ('problem', 'Problem'),
+NAMES = {'HERO': ('produkt', 'Produkt i zestawy'), 'PROBLEM': ('problem', 'Problem'),
          'USES': ('komu', 'Komu sprawisz radość'), 'SOLUTION': ('rozwiazanie', 'Rozwiązanie'),
          'HOW IT WORKS': ('kroki', 'W 3 krokach'), 'WHAT YOU GET': ('zestaw', 'Co dostajesz'),
          'COMPARE': ('porownanie', 'Tabela porównawcza'), 'REVIEWS': ('opinie', 'Opinie'),
@@ -40,8 +40,11 @@ def is_leaf_text(el):
         return False
     if el.get('id') or el.find(id=True):
         return False
+    if el.find_parent(class_='kw-pay') or 'kw-pay' in (el.get('class') or []):
+        return False
+    own_text = any(isinstance(c, NavigableString) and c.strip() for c in el.children)
     for d in el.descendants:
-        if isinstance(d, Tag) and d.name not in INLINE:
+        if isinstance(d, Tag) and (d.name not in INLINE or ((d.get('class') or d.get('style')) and not own_text)):
             return False
     t = el.get_text(strip=True)
     return len(t) > 2
@@ -77,11 +80,11 @@ def make_editable(chunk_html, sid, extra_settings=None):
         plain = el.get_text(' ', strip=True)
         typ = 'textarea' if len(inner) > 90 else 'text'
         settings.append({"type": typ, "id": sid_t, "label": label_of(plain), "default": inner})
+        for d in list(el.descendants):
+            done.add(id(d))
         el.clear()
         el.append(NavigableString('{{ section.settings.%s }}' % sid_t))
-        for d in el.descendants:
-            done.add(id(d))
-    out = str(soup)
+    out = str(soup).replace('viewbox=', 'viewBox=')
     return out, settings + (extra_settings or [])
 
 ASSIGN = "{%- assign kw_img = 'logo-ikona.png' | asset_url | split: 'logo-ikona.png' | first | remove_last: '/' -%}\n"
