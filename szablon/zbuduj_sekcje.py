@@ -176,6 +176,25 @@ js = js.replace(old, '''window.kwGoCheckout=function(){
   var sd=kwShipData();if(!sd)return;
   var q="?attributes[Dostawa]="+encodeURIComponent(sd.t==="kurier"?"Kurier InPost":"Paczkomat InPost")+(sd.t==="paczkomat"?"&attributes[Paczkomat]="+encodeURIComponent(sd.c)+"&note="+encodeURIComponent("Paczkomat: "+sd.c):"");
   window.location.href="/cart/"+ps.join(",")+q};''')
+# --- natywna kasa Shopify: koszyk synchronizowany z koszykiem Shopify, przycisk "Realizuj zakup"
+# to zwykły formularz z name="checkout" -> aplikacje (np. InPost by Progus) mogą pokazać wybór paczkomatu
+BTN = '<button class="kw-btn full" id="kwCheckout" onclick="kwShipModal(true)">Realizuj zakup</button>'
+assert BTN in glob, 'brak przycisku kasy'
+glob = glob.replace(BTN, '<form action="/cart" method="post" id="kwCoForm" style="margin:0"><button type="submit" name="checkout" class="kw-btn full" id="kwCheckout">Realizuj zakup</button></form>')
+m_save = re.search(r'function save\(\)\{try\{localStorage\.setItem\("\w+",JSON\.stringify\(cart\)\)\}catch\(e\)\{\}\}', js)
+assert m_save, 'brak save()'
+SYNC = ('var kwSyncP=Promise.resolve(),kwSyncT=null;\n'
+        'function kwSync(){clearTimeout(kwSyncT);kwSyncP=new Promise(function(res){kwSyncT=setTimeout(function(){'
+        'var V=window.KW_VARIANTS||{},mm={};cart.forEach(function(i){var id=V[i.f]||window.KW_VARIANT;if(id)mm[id]=(mm[id]||0)+i.qty});'
+        'fetch("/cart/clear.js",{method:"POST"}).then(function(){var it=Object.keys(mm).map(function(k){return{id:+k,quantity:mm[k]}});'
+        'return it.length?fetch("/cart/add.js",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:it})}):0}).then(res,res)},200)});return kwSyncP}\n')
+js = js.replace(m_save.group(0), SYNC + m_save.group(0)[:-1] + ';kwSync()}')
+js = js.replace('drawCart();\n', 'drawCart();\nif(cart.length)kwSync();\n', 1)
+SUBMIT = ('\n/* NATYWNA KASA */\n'
+          'document.getElementById("kwCoForm").addEventListener("submit",function(e){var f=this;if(f._ok)return;e.preventDefault();'
+          'kwSyncP.then(function(){f._ok=1;var b=f.querySelector("[name=checkout]");if(f.requestSubmit&&b)f.requestSubmit(b);else f.submit()})});\n')
+js = js.rstrip()
+js = js[:-len('})();')] + SUBMIT + '})();'
 inner = js.strip()
 assert inner.startswith('(function(){') and inner.endswith('})();')
 inner = inner[len('(function(){'):-len('})();')]
