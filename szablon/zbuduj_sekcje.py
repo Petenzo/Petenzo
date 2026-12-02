@@ -128,7 +128,7 @@ for key, chunk in chunks:
             {"type": "text", "id": "imie", "label": "Imię", "default": "Anna"},
             {"type": "text", "id": "miasto", "label": "Miasto", "default": "Warszawa"},
             {"type": "image_picker", "id": "foto", "label": "Zdjęcie od klienta"},
-            {"type": "text", "id": "foto_plik", "label": "Albo nazwa zdjęcia z motywu", "default": ""},
+            {"type": "text", "id": "foto_plik", "label": "Albo nazwa zdjęcia z motywu"},
             {"type": "textarea", "id": "tekst", "label": "Treść opinii", "default": "Świetny produkt!"}]}]
         extra_js = ("<script>window.KW_REV=[{%- for b in section.blocks -%}[{{ b.settings.imie | json }},{{ b.settings.miasto | json }},"
                     "{%- if b.settings.foto -%}{{ b.settings.foto | image_url: width: 800 | json }}{%- else -%}{{ b.settings.foto_plik | json }}{%- endif -%},\"\","
