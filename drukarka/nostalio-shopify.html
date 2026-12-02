@@ -385,6 +385,9 @@ button{font-family:inherit;cursor:pointer}
 .kw-pk-foot{border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;box-shadow:0 8px 28px -12px rgba(0,0,0,.25);border:1px solid var(--kw-border)}
 .kw-pk-picked{font-size:14px;color:var(--kw-muted)}.kw-pk-picked b{display:block;font-size:20px;color:#111}.kw-pk-picked span{display:block;font-weight:700;color:#333}
 .kw-pk-foot .kw-btn{background:#1d1d1f;box-shadow:none;padding:13px 20px;font-size:15px;border-radius:12px}.kw-pk-foot .kw-btn:disabled{opacity:.35}
+.kw-pk-tabrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.kw-pk-near2{border:1.5px solid var(--kw-border);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;color:#333}
+@media(min-width:900px){.kw-pk-tabrow{display:none}}
+@media(max-width:899px){.kw-pk-search .kw-pk-near{display:none}.kw-pk-top{justify-content:flex-end}.kw-pk-top b,.kw-pk-back{display:none}.kw-pk-box{padding:12px;gap:10px}.kw-pk-panel{border:0;background:none;padding:0}.kw-pk-side{border:0;padding:0;background:none}.kw-pk-foot{justify-content:center;text-align:center}.kw-pk-foot .kw-btn:disabled{display:none}}
 .kw-pin{width:30px;height:40px}.kw-pin svg{display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .kw-locker-err{display:none;color:var(--kw-sale);font-size:12px;margin-top:6px}.kw-locker.err input{border-color:var(--kw-sale)}.kw-locker.err .kw-locker-err{display:block}
 
@@ -757,7 +760,7 @@ html.kw-exp #kwDealSec{display:none!important}
     <div class="kw-pk-top"><button type="button" class="kw-pk-back" onclick="kwPk(false)">← Wróć</button><b>Wybierz punkt odbioru</b><button class="kw-close" onclick="kwPk(false)" aria-label="Zamknij">✕</button></div>
     <div class="kw-pk-panel">
       <form class="kw-pk-search" onsubmit="kwPkSearch();return false"><button type="button" class="kw-pk-near" onclick="kwPkNear()">⌖ <span>Użyj mojej lokalizacji</span></button><input id="kwPkQ" placeholder="Adres, miasto lub kod pocztowy" autocomplete="off"><button class="kw-pk-go">Szukaj</button></form>
-      <div class="kw-pk-tabs"><button type="button" class="on" data-v="list" onclick="kwPkTab('list')">Lista</button><button type="button" data-v="map" onclick="kwPkTab('map')">Mapa</button></div>
+      <div class="kw-pk-tabrow"><div class="kw-pk-tabs"><button type="button" class="on" data-v="list" onclick="kwPkTab('list')">Lista</button><button type="button" data-v="map" onclick="kwPkTab('map')">Mapa</button></div><button type="button" class="kw-pk-near2" onclick="kwPkNear()">⌖ Blisko mnie</button></div>
       <div class="kw-pk-main">
         <div class="kw-pk-mapwrap"><div id="kwPkMap"></div></div>
         <div class="kw-pk-side">
