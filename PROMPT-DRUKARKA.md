@@ -17,10 +17,10 @@ Kolorystyka: fiolet jako kolor główny + biel + żółty akcent (jak tacka druk
 Logo: zaprojektuj własne logo jako inline SVG – mała ikonka (zaokrąglona drukarka z wysuwającym się zdjęciem, na którym jest serduszko lub uśmiech) + nazwa sklepu nowoczesną czcionką, fiolet + żółty akcent. Ma być ORYGINALNE – nie kopiuj logo innych sklepów (np. PixPrint).
 
 === CENY (wszystkie z darmową dostawą) ===
-1 szt.: 249,99 zł (przekreślona 349,99 zł)
-2 szt.: 479,99 zł (przekreślona 699,99 zł)
-3 szt.: 709,99 zł (przekreślona 1 049,99 zł)
-Duża cena u góry (obok przekreślonej i % rabatu) ZAWSZE pokazuje cenę 1 sztuki: 249,99 zł / 349,99 zł / −29% – nie zmienia się po wyborze zestawu. Cenę zestawu pokazuj tylko w kartach zestawów i w przycisku „Dodaj do koszyka”.
+1 szt.: 229,99 zł (przekreślona 349,99 zł)
+2 szt.: 439,99 zł (przekreślona 699,99 zł)
+3 szt.: 649,99 zł (przekreślona 1 049,99 zł)
+Duża cena u góry (obok przekreślonej i % rabatu) ZAWSZE pokazuje cenę 1 sztuki: 229,99 zł / 349,99 zł / −34% – nie zmienia się po wyborze zestawu. Cenę zestawu pokazuj tylko w kartach zestawów i w przycisku „Dodaj do koszyka”.
 Produkt ma jeden wariant – USUŃ wybór wariantu przy każdej sztuce (przyciski A/B pod zestawem).
 
 === SEKCJE (kolejność) ===
